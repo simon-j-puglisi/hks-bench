@@ -46,4 +46,4 @@ Predictions, before the run (percent of positions; "known" = from the earlier be
 | k63-31 | 90.5, must lie in 88.4-91.9 | 3.0 | predicted |
 | k63-31 smoothed | 97.9, accuracy at least that of k31 smoothed | 0 | predicted |
 
-Not timed: no speed is to be quoted from these runs.
+Not timed: no speed is to be quoted from these runs. They may run on any CPU node (`-C c`), without the excluded ones.
