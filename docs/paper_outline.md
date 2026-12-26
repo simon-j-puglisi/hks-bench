@@ -11,10 +11,12 @@ label of every k-mer in a query, at human-genome scale (s = 63: 10.4 GiB).
 **Contributions, in order**
 1. An index for exact hierarchical labels at every k up to s, with a proof.
 2. Priming: a linear scan turns the labels for s into the labels for k.
-3. Fallback queries: each position gets the label of the longest k, from a chosen list, that matches there.
+3. Fallback queries: the user gives a few values of k, for example 63, 47, 31 and 21. Each position gets the label of the
+   longest of these whose k-mer, starting there, occurs in the index.
 4. An evaluation on human chromosomes and on microbes, against Kraken2 and Cliffy.
 
-The feature framework and smoothing become background and post-processing, credited to KaryoScope.
+Smoothing becomes post-processing, credited to KaryoScope. The definitions of category, hierarchy, feature and feature set
+(present Section 3) stay as background, also credited.
 
 ## Sections
 
@@ -86,7 +88,9 @@ Kraken2 settings, comparison heatmaps.
 - Fallback run for NA19185.
 - Batched lookup, once the crate is ready. Then all timings.
 
-## Decisions for Simon
-1. Is it right to credit the framework and smoothing to KaryoScope and not list them as contributions?
-2. May fallback go into HKS as a proper query mode?
-3. Do we keep NA19185, or is HG002 enough?
+## Decisions
+- 2026-12-27: smoothing is credited to KaryoScope and is not a contribution.
+- 2026-12-27: fallback may become a query mode in HKS, developed privately, away from the public repository, and merged later.
+- 2026-12-27: NA19185 stays.
+- Open: whether the definitions in the present Section 3 count as a contribution.
+- Open: use of a 3 TB node for Cliffy on the whole human genome.
