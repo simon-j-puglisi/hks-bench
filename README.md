@@ -12,5 +12,9 @@ Benchmarks for the HKS methods paper, run on turso.
 
 Summary: `~/proj/hks-bench-runs/fallback/summary.tsv`.
 
+## Microbial experiment (HumGut, against Kraken2)
+Needs HKS built (above). Login node: `bash scripts/submit_micro.sh pilot`. Design and expectations: `docs/microbial.md`.
+Test: `bash tests/run_micro.sh HKS_BINARY KRAKEN_DIR`.
+
 Data: `~/proj/hks-bench-data`. Tools: `~/proj/hks-bench-tools`. Results and logs: `~/proj/hks-bench-runs`.
 Local test of the whole chain: `bash tests/run_local.sh`. After any script change: `bash scripts/stamp_version.sh`.

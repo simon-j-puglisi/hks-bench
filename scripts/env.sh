@@ -11,6 +11,10 @@ HKS_DIR=$HKSB_TOOLS/hks-${HKS_COMMIT:0:7}
 HKS=$HKS_DIR/target/release/hks
 LADDER=$HKS_DIR/ladder-$(sha1sum "$HKSB_REPO/src/ladder.rs" | cut -c1-8)
 CHROMS=$HKSB_DATA/chromosomes
+READRULE=$HKS_DIR/readrule-$(sha1sum "$HKSB_REPO/src/readrule.rs" | cut -c1-8)
+HUMGUT_TSV=${HKSB_HUMGUT_TSV:-$HOME/proj/HumGut2.tsv}
+HUMGUT_FNA=${HKSB_HUMGUT_FNA:-$HOME/proj/pa-bench-data/humgut/fna}
+KRAKEN_BIN=${HKSB_KRAKEN_BIN:-$HOME/proj/envs/mc-classifiers/bin}
 die() { echo "ERROR: $*" >&2; exit 1; }
 load_gcc() {
   module load GCC/14.3.0 || die "cannot load GCC/14.3.0"

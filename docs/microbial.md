@@ -1,4 +1,4 @@
-# Microbial experiment: design, 2026-12-26 (draft, not run)
+# Microbial experiment: design, 2026-12-26 (scripts ready, not run)
 
 Data: HumGut2 (31,225 genomes; table has GTDB taxonomy, completeness, contamination and cluster per genome).
 
@@ -31,3 +31,25 @@ choosing k per position help?
 1. Pilot of about 1,000 genomes: correctness, memory per genome, first accuracy numbers.
 2. Full set if the pilot's memory allows.
 3. Timing only after the new sbwt crate is in HKS, with plain FASTA for every tool.
+
+## Fixed after looking at the table, 2026-12-26
+- Quality is missing for all 2,962 RefSeq genomes and only for them. They are kept. Pool: 8,754 genomes, 22.7 Gbp,
+  3,288 species, 720 genera, 156 families. Every genome is its own 97.5% cluster.
+- Pilot: whole families in random order until about 1,000 genomes are indexed, at most 5 per species, 100,000
+  reads per held-out group. Full: all families, at most 20 per species.
+- Kraken2 2.1.3 is built without low-complexity masking, because HKS does not mask.
+- "default" is k = 35, minimizer 31, 7 spaces. "exact" is k = 31, minimizer 31, no spaces, no minimum hit groups.
+
+## Checks (tests/run_micro.sh, fake related genomes)
+- 600 scores equal those of an independent implementation. 540,000 HKS labels at k = 31 equal brute force.
+- Our rule on Kraken2's own k-mer labels gives Kraken2's own calls, with none differing in the exact setting.
+
+## Expectations, before the run
+- Labels: Kraken2 in the exact setting should agree with HKS on nearly all 31-mers. On small data it agreed on all.
+  Exactness alone will not be a visible advantage there; the default setting is the more relevant comparison.
+- Reads: with this rule, fallback should score almost the same as its shortest k alone. A longer k only refines
+  labels the shorter one already gives. In the fake data 63-31 equalled 31, and 63-31-21 nearly equalled 21.
+- k = 21 should be the most sensitive for all three groups and also give the most over-specific calls for new
+  species and genera. Kraken2's default should fall between k = 31 and k = 21.
+- So the case to make on microbes is choosing k after indexing, from one index, not fallback as such, unless the
+  real data say otherwise.
