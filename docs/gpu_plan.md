@@ -6,6 +6,7 @@ Klara Sladecova. No GPU code is written here.
 ## Decided
 - Order: (1) HKS methods paper, which does not mention GPUs; (2) GPU paper; (3) probabilistic labels, own paper.
 - GPU paper: fast lookup and fast relabelling, motivated by mining cancer short reads (idea from Floris Barthel).
+- CUDA only, at least for now.
 - Not in it: probabilistic labels, recursive optimisation.
 
 ## Facts that shape it
@@ -25,8 +26,9 @@ Klara Sladecova. No GPU code is written here.
 
 ## Open questions
 1. What did the thesis measure, and on what hardware? Is its code a starting point?
-2. Framework: CUDA only, or portable? Which GPUs should be supported?
+2. Starting point: the batched code in the sbwt crate, or a fresh design? (left open)
 3. Does streaming search with left contraction suit a GPU, or is it better to look up many reads independently?
-4. Is reading and decompressing FASTQ the real limit? Measure this before promising a speed-up.
+4. Which step of the input path is the limit: disk, gzip decompression, parsing and packing, or transfer to the GPU?
+   Expected: gzip, which is serial within a file. Measure each step before promising a speed-up.
 5. Which cancer read sets are open access, and which tumours have matched long reads as truth?
 6. Is construction in scope, or only lookup, priming and relabelling?
