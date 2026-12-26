@@ -23,6 +23,17 @@ Scaled from 24 Mbp of bacteria (n = 48.0 M: 46 s, 1.23 GiB, 0.9 GB of disk).
 
 The whole genome fits a 503 GiB node for querying only if r is below about 2.7 G (r/n below 0.43).
 
+### Outcome, 2026-12-26 (jobs 3524690, 3524691)
+
+| Set | n | r/n | Peak memory | Time |
+|---|---|---|---|---|
+| acro | 0.82 G | 0.504 | 19.3 GiB | 0.33 h |
+| all | 6.23 G | 0.537 | 154 GiB | 4.4 h |
+
+r/n came out above the predicted range for both sets, and both runs took longer than predicted. Memory was close.
+With r = 3.34 G the whole genome needs about 586 GiB to query, so it does not fit a 503 GiB node. The five acrocentric
+chromosomes need about 72 GiB. Both memory figures are projections from 188 bytes per run.
+
 ## Fallback experiment (scripts/fallback.sh), set up 2026-12-26
 Question: does labelling each position with the longest k that matches beat any single k?
 HG002 v1.1 against CHM13, chromosome hierarchy, HKS 0.4.0 commit 04bbc52, one index with s = 63.

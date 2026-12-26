@@ -74,7 +74,9 @@ Kraken2 settings, comparison heatmaps.
 
 ## What the results could change
 - **Fallback gives little gain:** drop contribution 3 to a remark and lead Results with 4.1.
-- **Cliffy fits in memory for the whole genome:** compare on all of human. Otherwise use a subset and say why.
+- **Cliffy on the whole genome:** counted on 2026-12-26. It needs about 586 GiB to query (projected), too much for our
+  503 GiB nodes. Compare all three tools on the five acrocentric chromosomes (about 72 GiB), and report the projection for
+  the whole genome, unless a larger node is available.
 - **Kraken2 is much faster on uncompressed input:** report it plainly; the case rests on exactness and free choice of k.
 - **Microbial results show no benefit from tuning k:** keep 4.4 short, as evidence that the method carries over.
 
