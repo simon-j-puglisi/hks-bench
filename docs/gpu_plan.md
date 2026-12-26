@@ -9,7 +9,7 @@ Klara Sladecova. No GPU code is written here.
 - CUDA only, at least for now.
 - Not in it: probabilistic labels, recursive optimisation.
 
-## Facts that shape it
+## Related facts
 - Labels are stored apart from the k-mer index, so relabelling needs no index rebuild. Priming for a k is one scan.
 - Human index with s = 63: about 10.4 GiB. Without the LCS array, using a suffix-group bit vector: about 7.1 GiB (estimate).
 - CPU today: about 84 Mb/s on 32 threads, so about 18 min for a 30x human genome. The batched lookup in
