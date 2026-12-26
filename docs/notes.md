@@ -1,0 +1,24 @@
+# Notes
+
+## Setup, 2026-12-26
+- c8 nodes (carrington-801 checked): 2 x AMD EPYC 7302, 32 cores, 64 threads, 8 NUMA nodes, 256 MiB L3 in 16 parts,
+  503 GiB. Same CPU model as in the HKS manuscript, which wrongly calls it a 64-core processor.
+- Inputs: chm13v2.0.fa.gz (analysis set) and hg002v1.1.fasta.gz, SHA-1 matching the HKS repository.
+- Cliffy 2.0.0, commit 3763529. Needs CMake < 4 (3.28.4 from pip) and `-include cstdint`. Compiled for c8 only.
+- The 3 TB nodes ukko2-paavo and ukko2-pekka are on the exclusion list. Do not use without the user's agreement.
+
+## Known Cliffy behaviour, from small local tests
+- LCA correct for 26,000 of 26,000 31-mers (4 documents).
+- Match lengths are 16-bit: matches longer than 65,535 bases return wrong documents. Cut queries shorter.
+- Query memory with 25 documents: 188 bytes per run (full), 236 (taxcomp, 2 columns), 596 (taxcomp, 7 columns).
+- Documents are concatenated without separators, so a match can span two of them.
+
+## Predictions for repstats, 2026-12-26, before the run
+Scaled from 24 Mbp of bacteria (n = 48.0 M: 46 s, 1.23 GiB, 0.9 GB of disk).
+
+| Set | n | r/n | Peak memory | Time | Disk |
+|---|---|---|---|---|---|
+| acro | 0.82 G | 0.25-0.5 | 21 GiB | 0.2 h | 16 GB |
+| all | 6.2 G | 0.3-0.5 | 160 GiB | 1.7 h | 120 GB |
+
+The whole genome fits a 503 GiB node for querying only if r is below about 2.7 G (r/n below 0.43).
