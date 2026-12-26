@@ -13,13 +13,7 @@ ORDER=$HKSB_REPO/data/order_$SET.tsv; [ -f "$ORDER" ] || die "unknown set $SET"
 load_gcc
 D=$HKSB_RUNS/repstats/$SET; mkdir -p "$D"
 if [ -f "$D/result.txt" ]; then cat "$D/result.txt"; echo REPSTATS_DONE; exit 0; fi
-C=$HKSB_DATA/chromosomes
-if [ ! -d "$C" ]; then
-  P=$(mktemp -d "$HKSB_DATA/chromosomes.part.XXXX")
-  zcat "$HKSB_DATA/chm13v2.0.fa.gz" | awk -v d="$P" 'BEGIN{n=0} /^>/{if(o)close(o); o=d "/" n++ ".fna"} {print > o}'
-  (cd "$P" && sha1sum -c --quiet "$HKSB_SUMS") || die "chromosome checksums differ, see $P"
-  chmod 755 "$P"; mv -T "$P" "$C"
-fi
+split_chm13; C=$CHROMS
 i=0; : > "$D/list"
 while IFS=$'\t' read -r name file; do
   i=$((i+1)); [ -s "$C/$file" ] || die "missing $C/$file"; echo "$C/$file $i" >> "$D/list"

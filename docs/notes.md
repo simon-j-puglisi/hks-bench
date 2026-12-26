@@ -22,3 +22,28 @@ Scaled from 24 Mbp of bacteria (n = 48.0 M: 46 s, 1.23 GiB, 0.9 GB of disk).
 | all | 6.2 G | 0.3-0.5 | 160 GiB | 1.7 h | 120 GB |
 
 The whole genome fits a 503 GiB node for querying only if r is below about 2.7 G (r/n below 0.43).
+
+## Fallback experiment (scripts/fallback.sh), set up 2026-12-26
+Question: does labelling each position with the longest k that matches beat any single k?
+HG002 v1.1 against CHM13, chromosome hierarchy, HKS 0.4.0 commit 04bbc52, one index with s = 63.
+Single k: 63, 47, 31, 21. Fallback: 63-31, 63-47-31, 63-47-31-21. Each scored before and after `hks smooth`.
+A position is the start of a k-mer. "specific" = a chromosome label, "accuracy" = correct among specific,
+"concordance" = correct among all, "adj_accuracy" leaves out acrocentric and X/Y swaps.
+
+Checks:
+- `ancestor_violations` must be 0: a shorter k-mer at the same start must match, with the same label or an ancestor.
+- k = 31, 47 and 63 before smoothing must reproduce the heatmap data in the HKS repository (table below).
+- tests/check_ladder.py compares labels and scores with brute force. It runs in the build job.
+
+Predictions, before the run (percent of positions; "known" = from the earlier benchmark data):
+
+| Run | Specific | Novel | Source |
+|---|---|---|---|
+| k31 | 81.1 | 3.0 | known |
+| k47 | 86.7 | 4.8 | known |
+| k63 | 88.4 | 6.5 | known |
+| k31 smoothed | 97.6 (accuracy 99.2) | 0.0 | known, from the manuscript (older smoothing code) |
+| k63-31 | 90.5, must lie in 88.4-91.9 | 3.0 | predicted |
+| k63-31 smoothed | 97.9, accuracy at least that of k31 smoothed | 0 | predicted |
+
+Not timed: no speed is to be quoted from these runs.
