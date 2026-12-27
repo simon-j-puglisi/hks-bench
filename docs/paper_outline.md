@@ -95,6 +95,11 @@ Kraken2 settings, comparison heatmaps.
   two label arrays suffice (docs/notes.md).
 - The effect of k becomes the main human result: k = 63 instead of the draft's 31 raises concordance from 81.0% to 88.2%
   before smoothing and from 96.8% to 97.6% after it. On microbes the best k is much shorter.
+- Weakness: the human and microbial results come from different indexes, so they show that k must suit the data, not that one
+  index needs several k. Two fixed-k indexes would do as well once the right k is known. Within each index, one k was best
+  for essentially all queries so far. Before smoothing, fallback is the only result that needs several k from one index.
+- Proposed test: one CHM13 index, queries of growing distance (HG002 assembly, a chimpanzee assembly, noisy long reads of
+  HG002). Does the best k fall as distance grows, before and after smoothing?
 
 ## Decisions
 - 2026-12-27: smoothing is credited to KaryoScope and is not a contribution.
