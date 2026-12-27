@@ -92,5 +92,6 @@ Kraken2 settings, comparison heatmaps.
 - 2026-12-27: smoothing is credited to KaryoScope and is not a contribution.
 - 2026-12-27: fallback may become a query mode in HKS, developed privately, away from the public repository, and merged later.
 - 2026-12-27: NA19185 stays.
-- Open: whether the definitions in the present Section 3 count as a contribution.
+- 2026-12-27: the definitions in the present Section 3 are credited background, not a contribution. What HKS adds is the
+  exact label for every k up to s from one index.
 - Open: use of a 3 TB node for Cliffy on the whole human genome.
