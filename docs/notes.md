@@ -89,3 +89,18 @@ the number of k values in between. It needs the LCS array itself, not only a suf
   98.7-99.8% of s-mers, and the sweeps read at most 0.0012 LCS entries per query base. Human is not measured and will
   probably be harder.
 - Longest match gives at most 0.1 points more specific labels than the list 63-47-31-21 there.
+
+## Test of variable k with several label sets, planned 2026-12-27
+Question: on one CHM13 index and one query genome (HG002), does the best k depend on what is being labelled? Label sets:
+chromosome (already run), RepeatMasker class, CenSat satellite class. The last two follow KaryoScope, whose paper uses one
+k for all its label sets and names this as a limit. Scored by class, before and after smoothing, for k = 21, 31, 47, 63.
+Not included: a chimpanzee assembly and raw reads, considered first and dropped as less natural.
+
+Labels given as intervals need care when k < s:
+- HKS 0.4.0 cannot do it on a shared genome index. `--variable-k-support` stops at an assertion, because the pieces do not
+  begin where indexed sequences begin. patches/hks-interval-labels.patch turns this into a skip.
+- An s-mer must be labelled by its last base, as read, not its first. All s-mers of a k-mer group end at the same base of
+  the k-mer but start s - k bases before it, so labelling by the first base would shift labels by up to s - k bases.
+- The manuscript says that a k-mer gets the category of its starting position. That holds only for k = s. To be changed.
+- src/pieces.rs cuts the genome accordingly. tests/check_intervals.py: 87,035 labels at k = 15 to 63, none wrong. Labels within
+  s bases of a sequence end can differ.
