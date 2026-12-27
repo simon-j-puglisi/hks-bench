@@ -69,5 +69,6 @@ choosing k per position help?
 - As expected, k = 21 is the most sensitive and Kraken2's default falls between k = 31 and k = 21 on new species and genera.
 - Fallback gives more exact calls on new strains but clearly more wrong ones.
 - The new-genus group holds only 4 genomes, so its numbers are weak evidence.
-- Exact Kraken2 and HKS give the same label at k = 31, apart from 4 k-mers where Kraken2 is less specific.
+- Exact Kraken2 and HKS agree on 36.0 M 31-mers. They differ on 27: Kraken2 reports 23 that HKS says are absent, and is less
+  specific on 4.
 - Size: HKS 9.5 GB, Kraken2 default 2.7 GB, Kraken2 exact 8.7 GB.
