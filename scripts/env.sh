@@ -30,3 +30,8 @@ split_chm13() {
   mv -T "$P" "$CHROMS" 2>/dev/null || [ -d "$CHROMS" ] || die "cannot create $CHROMS"
 }
 header() { echo "== $* | host $(hostname) | $(date '+%F %T') | scripts $(cat "$HKSB_REPO/scripts/VERSION")"; }
+ANNOT=$HKSB_DATA/annotation
+HKSI_DIR=$HKSB_TOOLS/hks-${HKS_COMMIT:0:7}-intervals-$(sha1sum "$HKSB_REPO/patches/hks-interval-labels.patch" | cut -c1-8)
+HKSI=$HKSI_DIR/target/release/hks
+PIECES=$HKSI_DIR/pieces-$(sha1sum "$HKSB_REPO/src/pieces.rs" | cut -c1-8)
+SCORE=$HKSI_DIR/score_regions-$(sha1sum "$HKSB_REPO/src/score_regions.rs" | cut -c1-8)

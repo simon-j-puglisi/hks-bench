@@ -104,3 +104,14 @@ Labels given as intervals need care when k < s:
 - The manuscript says that a k-mer gets the category of its starting position. That holds only for k = s. To be changed.
 - src/pieces.rs cuts the genome accordingly. tests/check_intervals.py: 87,035 labels at k = 15 to 63, none wrong. Labels within
   s bases of a sequence end can differ.
+
+Data (scripts/fetch_labelsets.sh): RepeatMasker of CHM13 v2.0 (April 2022, fragments), CenSat v2.1 of CHM13; RepeatMasker
+of HG002 v1.1 (bigBed, aligned blocks only) and CenSat v2.0 of HG002 v1.1. Classes and priorities follow KaryoScope. Two
+differences: its arm and noncentromeric labels are merged into "unannotated", and the trees are ours. The two CenSat
+versions differ, as they did in KaryoScope.
+
+Expected, written before the run:
+- Repeats at k = 31 should come close to KaryoScope: about 85% exact before smoothing and 95% after it.
+- Over all bases, k = 63 is probably best after smoothing for both sets. If one index needs several k, it should show in
+  single classes: a shorter k for diverged or short repeats and for fast-changing satellites.
+- What would settle it: a clear difference in the best k, after smoothing, between label sets or between large classes.
