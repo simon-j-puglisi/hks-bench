@@ -53,3 +53,21 @@ choosing k per position help?
   species and genera. Kraken2's default should fall between k = 31 and k = 21.
 - So the case to make on microbes is choosing k after indexing, from one index, not fallback as such, unless the
   real data say otherwise.
+
+## Pilot outcome, 2026-12-26 (job 3521407)
+1,067 genomes, 765 species, 12 families. Reads called with the shared rule at share 0.10, percent of 100,000 reads.
+"Exact" = the lowest right rank. "Wrong" = off the right path.
+
+| Tool | New strain: exact / wrong | New species: exact / wrong | New genus: exact / wrong |
+|---|---|---|---|
+| HKS k = 63 | 25.5 / 13.1 | 2.4 / 3.1 | 0.3 / 1.3 |
+| HKS k = 31 | 32.5 / 12.8 | 5.0 / 4.4 | 1.1 / 1.9 |
+| HKS k = 21 | 32.4 / 10.7 | 7.3 / 5.1 | 5.1 / 2.6 |
+| HKS 63-31-21 | 35.3 / 17.5 | 5.8 / 6.0 | 4.7 / 2.7 |
+| Kraken2 default | 32.3 / 11.2 | 6.3 / 4.6 | 2.6 / 2.0 |
+
+- As expected, k = 21 is the most sensitive and Kraken2's default falls between k = 31 and k = 21 on new species and genera.
+- Fallback gives more exact calls on new strains but clearly more wrong ones.
+- The new-genus group holds only 4 genomes, so its numbers are weak evidence.
+- Exact Kraken2 and HKS give the same label at k = 31, apart from 4 k-mers where Kraken2 is less specific.
+- Size: HKS 9.5 GB, Kraken2 default 2.7 GB, Kraken2 exact 8.7 GB.

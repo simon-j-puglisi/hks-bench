@@ -58,3 +58,34 @@ Predictions, before the run (percent of positions; "known" = from the earlier be
 | k63-31 smoothed | 97.9, accuracy at least that of k31 smoothed | 0 | predicted |
 
 Not timed: no speed is to be quoted from these runs. They may run on any CPU node (`-C c`), without the excluded ones.
+
+### Outcome, 2026-12-26 (job 3520079), percent of positions
+
+| Run | Specific | Novel | Accuracy | Concordance | Concordance, smoothed |
+|---|---|---|---|---|---|
+| k21 | 72.0 | 1.9 | 99.83 | 71.9 | 96.4 |
+| k31 | 81.1 | 3.0 | 99.81 | 81.0 | 96.8 |
+| k47 | 86.7 | 4.8 | 99.78 | 86.5 | 97.3 |
+| k63 | 88.4 | 6.5 | 99.76 | 88.2 | **97.6** |
+| 63-31 | 90.9 | 3.0 | 99.67 | 90.6 | 97.0 |
+| 63-47-31 | 91.1 | 3.0 | 99.62 | 90.8 | 96.9 |
+| 63-47-31-21 | 91.8 | 1.9 | 99.55 | 91.4 | 96.5 |
+
+- The checks passed: no ancestor violations, and k = 31, 47 and 63 reproduce the earlier benchmark data.
+- Predictions: 63-31 specific 90.5, found 90.9; smoothed 97.9, found 97.8. Not foreseen: k = 63 alone beats every
+  fallback after smoothing.
+- Fallback labels are less reliable the shorter the match: 99.76% accurate at 63, 95.7 at 47, 94.6 at 31, 90.1 at 21
+  (list 63-47-31-21).
+
+## Labelling by the longest match, 2026-12-27 (tests/longest_match.cpp)
+A list of k is not needed. The longest match starting at every position follows from one pass of matching statistics.
+Starts whose longest match ends at the same place are suffixes of one s-mer, so their groups are nested, and one outward
+sweep over the LCS array labels them all. The label can only move up the tree as k falls, so it lies between the label at
+s and the label at the smallest k allowed. If those two agree, no sweep is needed. This takes two label arrays, whatever
+the number of k values in between. It needs the LCS array itself, not only a suffix-group bitvector for one k.
+
+- 54,748 positions in 300 random cases agree with brute force.
+- Yeast (12 Mbp, two-level tree) and artificial satellite repeats, 0.1% and 1% differences: at 21-63 the two arrays agree for
+  98.7-99.8% of s-mers, and the sweeps read at most 0.0012 LCS entries per query base. Human is not measured and will
+  probably be harder.
+- Longest match gives at most 0.1 points more specific labels than the list 63-47-31-21 there.

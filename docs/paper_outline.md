@@ -88,6 +88,14 @@ Kraken2 settings, comparison heatmaps.
 - Fallback run for NA19185.
 - Batched lookup, once the crate is ready. Then all timings.
 
+## Proposed after the first results, 2026-12-27 (not agreed yet)
+- Fallback becomes a short subsection, not a contribution. After smoothing, k = 63 alone is better (97.6% concordance) than
+  any fallback (at most 97.0%).
+- If it stays, define it as the longest match starting at each position, down to a smallest k. No list of k is needed, and
+  two label arrays suffice (docs/notes.md).
+- The effect of k becomes the main human result: k = 63 instead of the draft's 31 raises concordance from 81.0% to 88.2%
+  before smoothing and from 96.8% to 97.6% after it. On microbes the best k is much shorter.
+
 ## Decisions
 - 2026-12-27: smoothing is credited to KaryoScope and is not a contribution.
 - 2026-12-27: fallback may become a query mode in HKS, developed privately, away from the public repository, and merged later.
