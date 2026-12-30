@@ -35,3 +35,4 @@ HKSI_DIR=$HKSB_TOOLS/hks-${HKS_COMMIT:0:7}-intervals-$(sha1sum "$HKSB_REPO/patch
 HKSI=$HKSI_DIR/target/release/hks
 PIECES=$HKSI_DIR/pieces-$(sha1sum "$HKSB_REPO/src/pieces.rs" | cut -c1-8)
 SCORE=$HKSI_DIR/score_regions-$(sha1sum "$HKSB_REPO/src/score_regions.rs" | cut -c1-8)
+KTOOLS=$HKSB_TOOLS/kraken-compare-$(cat "$HKSB_REPO"/src/{kraken_bed,compare_tools}.rs | sha1sum | cut -c1-8)

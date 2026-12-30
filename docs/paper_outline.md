@@ -34,8 +34,28 @@ from long k-mers is lost. The Kraken2 row comes from the heatmap data of the ori
 positions unlabelled because of N, which HKS counts as not found. Wrong chromosomes are rare for both: 0.21% for HKS at
 k = 63, 0.16% for Kraken2.
 
+## A smaller index
+With k fixed at s, the space ideas of the RECOMB paper apply. Estimates for the human index with one label set, from the bits
+per k-mer in that paper and 5 bits per label. Nothing has been built yet.
+
+| Form | Structure + labels, bits | Total | Each further label set | Any k up to s |
+|---|---|---|---|---|
+| Now: both orientations, LCS array | 11 + 5 per s-mer | 10.4 GiB | 3.2 GiB | yes |
+| Suffix-group bitvector instead of LCS | 6 + 5 per s-mer | 7.1 GiB | 3.2 GiB | no, one k |
+| One orientation of each k-mer | 6.1 + 5 per canonical k-mer | 3.6 GiB | 1.6 GiB | no, one k |
+| One orientation, compact rank (FBCS) | about 4 + 5 per canonical k-mer | 2.9 GiB | 1.6 GiB | no, one k |
+
+- One orientation is not valid for k < s: a k-mer that ends one stored s-mer may start the reverse complement of another, where
+  a suffix search cannot find it. That is why it was set aside while variable k was the headline.
+- At k = s a k-mer and its reverse complement have the same label, so one label is enough. For labels given as intervals
+  this needs the middle base of the k-mer (k odd) instead of the last one.
+- Cost in time, from the paper: 1.3-2.1 times forward-skip on both orientations. FBCS costs 2.2-3.6 times more again.
+- Labels become the largest part. They are the next thing to compress.
+- Code: branch batched-search-one-orientation of sbwt-rs-cli (A. Diseth, last commit 2026-12-14, not merged on 2026-12-30).
+- Proposal: the one-orientation form is the main index of the paper, and the present form is the option for any k up to s.
+
 ## The objection we must answer
-Kraken2 at k = 63 has an index 13 times smaller and was 1.6 times faster. Smoothing may close most of the gap: for HKS it
+Kraken2 at k = 63 has an index 13 times smaller (4 to 5 times against the one-orientation form) and was 1.6 times faster. Smoothing may close most of the gap: for HKS it
 takes k = 31 to 96.8% and k = 63 to 97.6%, and Kraken2 has not been smoothed yet. If it ends near 97%, a reader can fairly
 ask why exact labels are worth 10 GiB. Possible answers, none shown yet:
 - places where smoothing cannot help: short events, breakpoints, acrocentric arms, satellites;
@@ -82,7 +102,6 @@ Longest-match labelling (the former fallback) goes to the discussion in two sent
 
 ### 5. Discussion
 - Limits: k at most s, 146 GiB to build in memory (16 GiB on disk, more slowly), one label per k-mer and set.
-- If a single k is enough, the LCS array could be replaced by a much smaller bitvector: about 7.1 GiB in total (estimate).
 
 ### Supplement
 SBWT example, theorem proof, smoothing algorithm, repeat hierarchy, chromosome error analysis, excluded contigs, all Kraken2
@@ -99,11 +118,11 @@ settings, heatmaps, node shares for k = 1 to 63.
 | Table 2 | Cost | rerun |
 
 ## Work needed, in order
-1. Smooth Kraken2's k = 63 output and compare it with HKS, overall and by region. Small job; decides how strong the main
-   claim is.
+1. Smooth Kraken2's k = 63 output and compare it with HKS, overall and by region. Scripts ready (scripts/kraken63.sh);
+   decides how strong the main claim is.
 2. The label-set run. Scripts ready (commit efe9213), nothing submitted yet.
 3. NA19185 at k = 63.
-4. Batched lookup in HKS, once the crate is ready. Then all timings.
+4. One-orientation index and batched lookup in HKS, once the sbwt branch is merged. Then all timings.
 
 ## What the results could change
 - **Smoothed Kraken2 is clearly worse, or worse in regions that matter:** the outline stands.
@@ -118,4 +137,5 @@ settings, heatmaps, node shares for k = 1 to 63.
 - 2026-12-27: the definitions in the present Section 3 are credited background, not a contribution. What HKS adds is the
   exact label for every k up to s from one index.
 - 2026-12-30: variable k is no longer the headline.
+- Open: one-orientation index as the main form.
 - Open: use of a 3 TB node for Cliffy on the whole human genome.

@@ -115,3 +115,12 @@ Expected, written before the run:
 - Over all bases, k = 63 is probably best after smoothing for both sets. If one index needs several k, it should show in
   single classes: a shorter k for diverged or short repeats and for fast-changing satellites.
 - What would settle it: a clear difference in the best k, after smoothing, between label sets or between large classes.
+
+## Kraken2 with long k-mers, planned 2026-12-30 (scripts/kraken63.sh)
+Kraken2 2.1.3 at k = 63 and 47, minimizer 31, no spaces, against HKS on HG002, before and after the same smoothing. Scored by
+satellite class and separately for the acrocentric chromosomes. Test: tests/run_kraken63.sh, 800 values recomputed.
+
+Expected, written before the run:
+- Before smoothing the k = 63 numbers must match the original data: HKS 88.2% right, Kraken2 81.1%.
+- After smoothing, Kraken2 at about 96.8-97.0% against 97.6% for HKS, so a gap below one point overall.
+- The gap should be larger on acrocentric chromosomes and in satellites. If it is not, the main claim is weak.
